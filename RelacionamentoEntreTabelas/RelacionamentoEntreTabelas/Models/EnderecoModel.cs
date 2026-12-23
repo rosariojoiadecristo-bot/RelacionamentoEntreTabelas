@@ -1,4 +1,6 @@
-﻿namespace RelacionamentoEntreTabelas.Models
+﻿using System.Text.Json.Serialization;
+
+namespace RelacionamentoEntreTabelas.Models
 {
     public class EnderecoModel
     {
@@ -6,6 +8,7 @@
         public string Rua { get; set; }
         public int Numero { get; set; }
         public int CasaId { get; set; }
+        [JsonIgnore]
         public CasaModel Casa { get; set; }
     }
 }
