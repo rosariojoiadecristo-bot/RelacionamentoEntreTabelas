@@ -1,0 +1,6 @@
+@RelacionamentoEntreTabelas_HostAddress = http://localhost:5119
+
+GET {{RelacionamentoEntreTabelas_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

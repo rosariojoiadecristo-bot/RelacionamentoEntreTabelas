@@ -1,0 +1,17 @@
+# === .NET / C# ===
+RelacionamentoEntreTabelas/**/bin/
+RelacionamentoEntreTabelas/**/obj/
+*.user
+*.suo
+.vs/
+
+#.env
+#.env.local
+.env
+.env.local aa6ffae (commit inicial)
+
+# === IDE / Sistema ===
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
