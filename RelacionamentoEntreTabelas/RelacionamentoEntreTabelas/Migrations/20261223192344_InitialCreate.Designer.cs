@@ -10,9 +10,9 @@ using RelacionamentoEntreTabelas.Data;
 
 namespace RelacionamentoEntreTabelas.Migrations
 {
-    [DbContext(typeof(AppDbContex))]
-    [Migration("20261223165929_CriandoTabelaMorador")]
-    partial class CriandoTabelaMorador
+    [DbContext(typeof(AppDbContext))]
+    [Migration("20261223192344_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -23,6 +23,21 @@ namespace RelacionamentoEntreTabelas.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+
+            modelBuilder.Entity("CasaModelMoradorModel", b =>
+                {
+                    b.Property<int>("CasasId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MoradoresId")
+                        .HasColumnType("int");
+
+                    b.HasKey("CasasId", "MoradoresId");
+
+                    b.HasIndex("MoradoresId");
+
+                    b.ToTable("CasaModelMoradorModel");
+                });
 
             modelBuilder.Entity("RelacionamentoEntreTabelas.Models.CasaModel", b =>
                 {
@@ -103,7 +118,22 @@ namespace RelacionamentoEntreTabelas.Migrations
 
                     b.HasIndex("CasaId");
 
-                    b.ToTable("QuartoModel");
+                    b.ToTable("Quartos");
+                });
+
+            modelBuilder.Entity("CasaModelMoradorModel", b =>
+                {
+                    b.HasOne("RelacionamentoEntreTabelas.Models.CasaModel", null)
+                        .WithMany()
+                        .HasForeignKey("CasasId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("RelacionamentoEntreTabelas.Models.MoradorModel", null)
+                        .WithMany()
+                        .HasForeignKey("MoradoresId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("RelacionamentoEntreTabelas.Models.EnderecoModel", b =>
