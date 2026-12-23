@@ -1,0 +1,44 @@
+services:
+  relacionamentoentretabelas:
+    build:
+      context: "./RelacionamentoEntreTabelas"
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      ASPNETCORE_ENVIRONMENT: "${ASPNETCORE_ENVIRONMENT:-Development}"
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ASPNETCORE_URLS: "http://+:8080"
+      ConnectionStrings__DefaultConnection: "${ConnectionStrings__DefaultConnection}"
+    networks:
+      - relacionamentoentretabelas_network
+    restart: on-failure
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD}"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+    volumes:
+      - relacionamentoentretabelas_sqlvolume:/var/opt/mssql
+    networks:
+      - relacionamentoentretabelas_network
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+networks:
+  relacionamentoentretabelas_network:
+
+volumes:
+  relacionamentoentretabelas_sqlvolume:
